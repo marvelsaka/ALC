@@ -1,0 +1,240 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Skill Tree | Aexir LC</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #040806;
+            color: #ffffff;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(34, 197, 94, 0.08);
+            border-color: rgba(34, 197, 94, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .stage-badge {
+            background: linear-gradient(90deg, #16a34a, #4ade80);
+        }
+
+        /* Loader */
+        #loader {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: #040806;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .pulse {
+            width: 220px;
+            height: 2px;
+            background: #22c55e;
+            box-shadow: 0 0 25px #22c55e;
+            animation: pulse 1.4s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scaleX(0.2); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scaleX(1); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body class="pb-24">
+
+<!-- Loader -->
+<div id="loader" class="flex">
+    <div class="pulse mb-8"></div>
+    <h2 class="text-green-400 font-black uppercase tracking-widest animate-pulse">
+        Establishing Secure Channel
+    </h2>
+    <p class="text-gray-500 text-xs mt-2 uppercase font-bold tracking-tight">
+        Authenticating SOC environment...
+    </p>
+</div>
+
+<!-- Header -->
+<header class="max-w-7xl mx-auto px-6 py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 bg-green-500/10 text-green-400 text-[10px] font-black uppercase tracking-widest rounded-lg border border-green-500/20">
+                    Path: Cyber Defender
+                </span>
+                <span class="text-gray-600 text-[10px] font-black uppercase tracking-widest">
+                    Difficulty: ⭐⭐⭐⭐
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter">
+                Cybersecurity <br>
+                <span class="text-green-400 italic">Curriculum.</span>
+            </h1>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem] flex items-center gap-6">
+            <div class="text-right">
+                <p class="text-[10px] font-bold text-gray-500 uppercase">Clearance Level</p>
+                <p class="text-xl font-black">Tier 1 / 5</p>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-green-600/20 border border-green-500/30 flex items-center justify-center">
+                <i class="fas fa-shield-halved text-2xl text-green-400"></i>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Content -->
+<main class="max-w-7xl mx-auto px-6 space-y-20">
+
+    <!-- STAGE 1 -->
+    <section>
+        <div class="flex items-center gap-4 mb-10">
+            <div class="w-14 h-14 rounded-2xl stage-badge flex items-center justify-center shadow-lg shadow-green-500/20">
+                <span class="font-black text-xl">01</span>
+            </div>
+            <div>
+                <h2 class="text-2xl font-black uppercase italic">Security Foundations</h2>
+                <p class="text-gray-500 text-sm">Threat models, CIA triad, and attack surfaces.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="glass-card p-8 rounded-[2rem] cursor-pointer" onclick="goToLab('CIA Triad')">
+                <div class="flex justify-between mb-6">
+                    <i class="fas fa-triangle-exclamation text-3xl text-green-400"></i>
+                    <span class="text-[10px] font-black text-green-500 bg-green-500/10 px-2 py-1 rounded">
+                        MASTERED
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">CIA Triad</h3>
+                <p class="text-gray-500 text-sm mb-6">
+                    Confidentiality, Integrity, Availability.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-gray-400">⚡ 300 XP</span>
+                    <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center">
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2rem] cursor-pointer" onclick="goToLab('Threat Landscape')">
+                <div class="flex justify-between mb-6">
+                    <i class="fas fa-bug text-3xl text-lime-400"></i>
+                    <span class="text-[10px] font-black text-green-400 bg-green-500/10 px-2 py-1 rounded">
+                        STAGE 1
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Threat Landscape</h3>
+                <p class="text-gray-500 text-sm mb-6">
+                    Malware, phishing, ransomware, APTs.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-gray-400">⚡ 350 XP</span>
+                    <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center">
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2rem] cursor-pointer" onclick="goToLab('Networking Basics')">
+                <div class="flex justify-between mb-6">
+                    <i class="fas fa-network-wired text-3xl text-emerald-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Networking Basics</h3>
+                <p class="text-gray-500 text-sm mb-6">
+                    TCP/IP, ports, protocols, packet flow.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-gray-400">⚡ 400 XP</span>
+                    <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center">
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section>
+        <div class="flex items-center gap-4 mb-10">
+            <div class="w-14 h-14 rounded-2xl stage-badge flex items-center justify-center">
+                <span class="font-black text-xl">02</span>
+            </div>
+            <div>
+                <h2 class="text-2xl font-black uppercase italic">Defensive Operations</h2>
+                <p class="text-gray-500 text-sm">SOC workflows, monitoring, and detection.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="glass-card p-8 rounded-[2rem] bg-green-500/5 border-green-500/30 cursor-pointer" onclick="goToLab('SOC Analysis')">
+                <div class="flex justify-between mb-6">
+                    <i class="fas fa-desktop text-3xl text-green-400"></i>
+                    <span class="text-[10px] font-black text-green-400 bg-green-500/20 px-2 py-1 rounded">
+                        CURRENT QUEST
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-green-300">SOC Monitoring</h3>
+                <p class="text-gray-300 text-sm mb-6">
+                    SIEM alerts, log analysis, incident triage.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-green-400">🔥 600 XP</span>
+                    <button class="px-4 py-2 bg-green-600 rounded-xl text-xs font-black">
+                        RESUME
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2rem] cursor-pointer">
+                <h3 class="font-bold text-gray-500">Intrusion Detection</h3>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2rem] cursor-pointer">
+                <h3 class="font-bold text-gray-500">Firewall Strategy</h3>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<script>
+function goToLab(topic) {
+    const loader = document.getElementById('loader');
+    loader.style.display = 'flex';
+
+    setTimeout(() => {
+        loader.style.display = 'none';
+        alert(`Access granted.\n\nLaunching Cyber Lab:\n${topic}`);
+    }, 1800);
+}
+</script>
+
+</body>
+</html>

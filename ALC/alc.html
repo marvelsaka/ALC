@@ -1,0 +1,316 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aexir Learning Community | Learn. Build. Level Up.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #05070a; color: #ffffff; }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: #3a7bd5;
+            box-shadow: 0 10px 30px -10px rgba(58, 123, 213, 0.3);
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .xp-bar {
+            background: linear-gradient(90deg, #00d2ff var(--percent), #1e293b var(--percent));
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="flex items-center justify-between px-6 py-6 max-w-7xl mx-auto relative z-50">
+        <div class="flex items-center gap-2">
+            <div class="bg-blue-600 p-2 rounded-lg">
+                <i class="fas fa-layer-group text-xl text-white"></i>
+            </div>
+            <span class="text-2xl font-extrabold tracking-tighter">AEXIR<span class="text-blue-500 underline decoration-2 underline-offset-4">LC</span></span>
+        </div>
+        <div class="hidden md:flex gap-8 font-semibold text-gray-400">
+            <a href="allc.html" class="hover:text-white transition">Courses</a>
+            <a href="leader.html" class="hover:text-white transition">Leaderboard</a>
+            <a href="#" class="hover:text-white transition">Community</a>
+            <a href="#" class="hover:text-white transition text-blue-400 font-bold">Open Source</a>
+        </div>
+        <a href="auther.html"><button class="bg-white text-black px-6 py-2 rounded-full font-bold hover:bg-blue-500 hover:text-white transition-all">
+            Join Now
+        </button></a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-20 pb-32 px-6 overflow-hidden">
+        <!-- Floating Icons Background -->
+        <i class="fas fa-code absolute top-20 left-[10%] text-blue-900/30 text-6xl floating" style="animation-delay: 0s;"></i>
+        <i class="fas fa-video absolute bottom-20 left-[15%] text-purple-900/30 text-5xl floating" style="animation-delay: 1s;"></i>
+        <i class="fas fa-brain absolute top-40 right-[10%] text-cyan-900/30 text-7xl floating" style="animation-delay: 2s;"></i>
+        <i class="fas fa-shield-halved absolute bottom-40 right-[15%] text-blue-900/30 text-5xl floating" style="animation-delay: 3s;"></i>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h1 class="text-5xl md:text-8xl font-extrabold mb-6 leading-tight">
+                Learn Skills.<br>Build Stuff.<br>
+                <span class="gradient-text">Level Up.</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+                Aexir Learning Community helps you learn tech, design, and data skills by actually doing them. Join the lab and start creating today.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#skills" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/20">
+                    Start Learning Free
+                </a>
+                <a href="challenge.html" class="bg-gray-800 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-700 transition-all border border-gray-700">
+                    Challenge
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Skills Section -->
+    <section id="skills" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Choose Your Mastery</h2>
+            <p class="text-gray-400">Hand-picked paths to take you from zero to hero.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Skill Cards -->
+            <div class="skill-card glass p-8 rounded-3xl border border-gray-800 transition-all flex flex-col items-start">
+                <i class="fas fa-laptop-code text-3xl text-blue-400 mb-6"></i>
+                <h3 class="text-xl font-bold mb-2">Web Development</h3>
+                <p class="text-gray-400 text-sm mb-6">Build modern websites with HTML, CSS, React, and Node.</p>
+               <a href="alu.html"> <button class="mt-auto bg-blue-600/10 text-blue-400 w-full py-2 rounded-lg font-bold hover:bg-blue-600 hover:text-white transition">Start</button></a>
+            </div>
+
+            <div class="skill-card glass p-8 rounded-3xl border border-gray-800 transition-all flex flex-col items-start">
+                <i class="fas fa-clapperboard text-3xl text-red-400 mb-6"></i>
+                <h3 class="text-xl font-bold mb-2">Video Editing</h3>
+                <p class="text-gray-400 text-sm mb-6">Master the art of storytelling with Premiere Pro & DaVinci.</p>
+               <a href="allu.html"> <button class="mt-auto bg-red-600/10 text-red-400 w-full py-2 rounded-lg font-bold hover:bg-red-600 hover:text-white transition">Start</button></a>
+            </div>
+
+            <div class="skill-card glass p-8 rounded-3xl border border-gray-800 transition-all flex flex-col items-start">
+                <i class="fas fa-palette text-3xl text-pink-400 mb-6"></i>
+                <h3 class="text-xl font-bold mb-2">Graphic Design</h3>
+                <p class="text-gray-400 text-sm mb-6">Learn layouts, typography, and brand design theory.</p>
+               <a href="aalop.html"> <button class="mt-auto bg-pink-600/10 text-pink-400 w-full py-2 rounded-lg font-bold hover:bg-pink-600 hover:text-white transition">Start</button></a>
+            </div>
+
+            <div class="skill-card glass p-8 rounded-3xl border border-gray-800 transition-all flex flex-col items-start">
+                <i class="fas fa-bezier-curve text-3xl text-purple-400 mb-6"></i>
+                <h3 class="text-xl font-bold mb-2">Product Design</h3>
+                <p class="text-gray-400 text-sm mb-6">UI/UX fundamentals to build apps people actually love.</p>
+                <a href="alero.html"><button class="mt-auto bg-purple-600/10 text-purple-400 w-full py-2 rounded-lg font-bold hover:bg-purple-600 hover:text-white transition">Start</button></a>
+            </div>
+
+            <div class="skill-card glass p-8 rounded-3xl border border-gray-800 transition-all flex flex-col items-start">
+                <i class="fas fa-user-shield text-3xl text-green-400 mb-6"></i>
+                <h3 class="text-xl font-bold mb-2">Cybersecurity</h3>
+                <p class="text-gray-400 text-sm mb-6">Learn ethical hacking and how to secure digital assets.</p>
+              <a href="cyber.html">  <button class="mt-auto bg-green-600/10 text-green-400 w-full py-2 rounded-lg font-bold hover:bg-green-600 hover:text-white transition">Start</button></a>
+            </div>
+
+            <div class="skill-card glass p-8 rounded-3xl border border-gray-800 transition-all flex flex-col items-start">
+                <i class="fas fa-microchip text-3xl text-orange-400 mb-6"></i>
+                <h3 class="text-xl font-bold mb-2">AI Mastery</h3>
+                <p class="text-gray-400 text-sm mb-6">Prompt engineering and building apps with LLMs.</p>
+                <a href="alllu.html"><button class="mt-auto bg-orange-600/10 text-orange-400 w-full py-2 rounded-lg font-bold hover:bg-orange-600 hover:text-white transition">Start</button></a>
+            </div>
+
+            <div class="skill-card glass p-8 rounded-3xl border border-gray-800 transition-all flex flex-col items-start">
+                <i class="fas fa-chart-pie text-3xl text-cyan-400 mb-6"></i>
+                <h3 class="text-xl font-bold mb-2">Data Analysis</h3>
+                <p class="text-gray-400 text-sm mb-6">Python, SQL, and Excel for professional data storytelling.</p>
+               <a href="data.html"> <button class="mt-auto bg-cyan-600/10 text-cyan-400 w-full py-2 rounded-lg font-bold hover:bg-cyan-600 hover:text-white transition">Start</button></a>
+            </div>
+
+            <!-- Suggestion Card -->
+            <div class="p-8 rounded-3xl border-2 border-dashed border-gray-800 flex flex-col items-center justify-center text-center opacity-60">
+                <p class="font-bold mb-2">Missing something?</p>
+                <a href="#" class="text-blue-500 underline underline-offset-4">Suggest a course</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How ALC Works -->
+    <section class="bg-blue-600/5 py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">How Aexir Works</h2>
+                <p class="text-gray-400">The most efficient way to learn tech, inspired by W3Schools structure.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">1</div>
+                    <h4 class="text-xl font-bold mb-2">Bite-sized Lessons</h4>
+                    <p class="text-gray-400 text-sm">Read short, clear concepts without the fluff.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">2</div>
+                    <h4 class="text-xl font-bold mb-2">Practice Instantly</h4>
+                    <p class="text-gray-400 text-sm">Use our built-in editor to test what you just learned.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">3</div>
+                    <h4 class="text-xl font-bold mb-2">Earn XP</h4>
+                    <p class="text-gray-400 text-sm">Complete challenges to gain experience points and badges.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">4</div>
+                    <h4 class="text-xl font-bold mb-2">Climb Ranks</h4>
+                    <p class="text-gray-400 text-sm">Compete on leaderboards and build your career portfolio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gamification Preview -->
+    <section class="max-w-7xl mx-auto px-6 py-24 overflow-hidden">
+        <div class="flex flex-col lg:flex-row items-center gap-16">
+            <div class="lg:w-1/2">
+                <h2 class="text-4xl md:text-6xl font-black mb-6 uppercase italic">Learning, but make it <span class="text-blue-500">addictive.</span></h2>
+                <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                    We’ve gamified the entire curriculum. Maintain your streak, unlock rare achievements, and see how you rank against learners globally.
+                </p>
+                <div class="flex gap-4">
+                    <div class="bg-gray-800 p-4 rounded-xl flex items-center gap-3">
+                        <i class="fas fa-fire text-orange-500 text-2xl"></i>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase">Streak</p>
+                            <p class="font-bold">12 Days</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-xl flex items-center gap-3">
+                        <i class="fas fa-trophy text-yellow-500 text-2xl"></i>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase">Global Rank</p>
+                            <p class="font-bold">#402</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 w-full">
+                <!-- Mockup Leaderboard -->
+                <div class="glass p-6 rounded-3xl border border-blue-500/30 transform rotate-2">
+                    <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-ranking-star text-blue-500"></i> Weekly Leaderboard
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between bg-white/5 p-4 rounded-xl">
+                            <div class="flex items-center gap-4">
+                                <span class="font-bold text-yellow-500">1</span>
+                                <div class="w-10 h-10 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full"></div>
+                                <span class="font-bold">Sarah_Codes</span>
+                            </div>
+                            <span class="font-mono text-blue-400">12,450 XP</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-white/5 p-4 rounded-xl">
+                            <div class="flex items-center gap-4">
+                                <span class="font-bold text-gray-400">2</span>
+                                <div class="w-10 h-10 bg-gray-600 rounded-full"></div>
+                                <span class="font-bold">DaveDesign</span>
+                            </div>
+                            <span class="font-mono text-blue-400">10,120 XP</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-blue-500/20 p-4 rounded-xl border border-blue-500/50">
+                            <div class="flex items-center gap-4">
+                                <span class="font-bold text-blue-400">3</span>
+                                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">You</div>
+                                <span class="font-bold">You</span>
+                            </div>
+                            <span class="font-mono text-blue-400">9,800 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open Source Section -->
+    <section class="max-w-5xl mx-auto px-6 py-20">
+        <div class="bg-gradient-to-br from-gray-900 to-black p-12 rounded-[3rem] border border-gray-800 text-center">
+            <i class="fab fa-github text-6xl mb-6"></i>
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">Built by learners. Improved by developers.</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8">
+                ALC is fully open source. Help us build new lessons, improve the practice environment, or suggest features. Contributors earn the exclusive <span class="text-white font-bold">"Architect"</span> badge.
+            </p>
+            <a href="#" class="inline-flex items-center gap-2 bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-blue-500 hover:text-white transition">
+                <i class="fab fa-github"></i> Explore GitHub Repo
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-900 pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-2 md:col-span-1">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="bg-blue-600 p-1.5 rounded-lg">
+                        <i class="fas fa-layer-group text-sm text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tighter uppercase">Aexir LC</span>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Empowering the next generation of digital creators through action, community, and open-source collaboration.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Resources</h5>
+                <ul class="text-gray-500 text-sm space-y-4">
+                    <li><a href="allc.html" class="hover:text-blue-400">All Courses</a></li>
+                    <li><a href="#" class="hover:text-blue-400">Learning Paths</a></li>
+                    <li><a href="#" class="hover:text-blue-400">Practice Lab</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Community</h5>
+                <ul class="text-gray-500 text-sm space-y-4">
+                    <li><a href="leader.html" class="hover:text-blue-400">Leaderboard</a></li>
+                    <li><a href="#" class="hover:text-blue-400">Discord Server</a></li>
+                    <li><a href="#" class="hover:text-blue-400">Open Source</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Company</h5>
+                <ul class="text-gray-500 text-sm space-y-4">
+                    <li><a href="#" class="hover:text-blue-400">About Us</a></li>
+                    <li><a href="#" class="hover:text-blue-400">Careers</a></li>
+                    <li><a href="#" class="hover:text-blue-400">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center border-t border-gray-900 pt-8">
+            <p class="text-gray-600 text-sm">Made with curiosity ☕ &copy; 2024 Aexir Learning Community.</p>
+        </div>
+    </footer>
+
+    
+
+</body>
+</html>

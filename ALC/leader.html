@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hall of Legends | Aexir LC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #05070a;
+            color: #ffffff;
+            background-image: radial-gradient(circle at 50% -20%, #1e293b 0%, transparent 50%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .podium-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .podium-1 {
+            border: 2px solid #fbbf24;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.2);
+        }
+
+        .podium-2 { border: 2px solid #94a3b8; }
+        .podium-3 { border: 2px solid #cd7f32; }
+
+        .rank-row {
+            transition: transform 0.2s ease;
+        }
+
+        .rank-row:hover {
+            transform: scale(1.01);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Toggle Switch Styling */
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #3b82f6;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Navbar -->
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='/'">
+            <div class="bg-blue-600 p-2 rounded-xl">
+                <i class="fas fa-crown text-white"></i>
+            </div>
+            <span class="text-xl font-extrabold tracking-tighter">AEXIR <span class="text-blue-500">LC</span></span>
+        </div>
+        
+        <!-- Public/Friends Toggle -->
+        <div class="flex items-center gap-3 glass-panel px-4 py-2 rounded-full">
+            <span class="text-[10px] font-bold text-gray-400 uppercase">Public</span>
+            <div class="relative inline-block w-10 align-middle select-none transition duration-200 ease-in">
+                <input type="checkbox" name="toggle" id="toggle" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-transparent appearance-none cursor-pointer z-10 transition-transform duration-200"/>
+                <label for="toggle" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-700 cursor-pointer">
+                    <span class="toggle-dot block w-5 h-5 rounded-full bg-white shadow transform transition-transform duration-200"></span>
+                </label>
+            </div>
+            <span class="text-[10px] font-bold text-gray-400 uppercase">Friends</span>
+        </div>
+    </nav>
+
+    <!-- Header & Filters -->
+    <header class="max-w-4xl mx-auto text-center pt-12 pb-16 px-6">
+        <h1 class="text-5xl md:text-7xl font-black mb-6 italic tracking-tighter">HALL OF <span class="text-blue-500">LEGENDS</span></h1>
+        
+        <!-- Skill & Time Filters -->
+        <div class="flex flex-col md:flex-row items-center justify-center gap-4 mt-8">
+            <div class="flex p-1 bg-white/5 rounded-2xl border border-white/10">
+                <button class="px-6 py-2 bg-blue-600 rounded-xl text-sm font-bold">Weekly</button>
+                <button class="px-6 py-2 text-gray-400 hover:text-white transition text-sm font-bold">Monthly</button>
+                <button class="px-6 py-2 text-gray-400 hover:text-white transition text-sm font-bold">All-Time</button>
+            </div>
+            
+            <select class="bg-white/5 border border-white/10 rounded-2xl px-6 py-3 text-sm font-bold outline-none focus:border-blue-500 transition cursor-pointer">
+                <option>All Skills</option>
+                <option>Web Development</option>
+                <option>Cybersecurity</option>
+                <option>AI Mastery</option>
+                <option>Product Design</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Podium (Top 3) -->
+    <section class="max-w-5xl mx-auto px-6 mb-20">
+        <div class="flex flex-col md:flex-row items-end justify-center gap-6">
+            
+            <!-- Rank 2 -->
+            <div class="podium-card glass-panel w-full md:w-64 p-8 rounded-[2.5rem] text-center order-2 md:order-1 podium-2">
+                <div class="relative inline-block mb-4">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-20 h-20 rounded-full bg-gray-800" alt="user">
+                    <div class="absolute -bottom-2 -right-2 bg-slate-400 w-8 h-8 rounded-full flex items-center justify-center font-bold text-black border-4 border-[#05070a]">2</div>
+                </div>
+                <h3 class="font-bold text-lg">Alex_Dev</h3>
+                <p class="text-blue-400 text-xs font-black uppercase mb-4">Master Architect</p>
+                <div class="text-2xl font-black italic">14,200 <span class="text-[10px] text-gray-500 uppercase not-italic">XP</span></div>
+            </div>
+
+            <!-- Rank 1 -->
+            <div class="podium-card glass-panel w-full md:w-72 p-10 rounded-[3rem] text-center order-1 md:order-2 podium-1 animate-float">
+                <div class="relative inline-block mb-6">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-yellow-500 text-3xl">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" class="w-28 h-28 rounded-full bg-gray-800 border-4 border-yellow-500" alt="user">
+                    <div class="absolute -bottom-2 -right-2 bg-yellow-500 w-10 h-10 rounded-full flex items-center justify-center font-bold text-black border-4 border-[#05070a] text-xl">1</div>
+                </div>
+                <h3 class="font-black text-2xl">Sarah_Design</h3>
+                <p class="text-yellow-500 text-xs font-black uppercase mb-4">God-Like Creator</p>
+                <div class="text-4xl font-black italic">18,550 <span class="text-sm text-gray-500 uppercase not-italic">XP</span></div>
+            </div>
+
+            <!-- Rank 3 -->
+            <div class="podium-card glass-panel w-full md:w-64 p-8 rounded-[2.5rem] text-center order-3 md:order-3 podium-3">
+                <div class="relative inline-block mb-4">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jordan" class="w-20 h-20 rounded-full bg-gray-800" alt="user">
+                    <div class="absolute -bottom-2 -right-2 bg-orange-700 w-8 h-8 rounded-full flex items-center justify-center font-bold text-black border-4 border-[#05070a]">3</div>
+                </div>
+                <h3 class="font-bold text-lg">Jordan.AI</h3>
+                <p class="text-blue-400 text-xs font-black uppercase mb-4">Neural Voyager</p>
+                <div class="text-2xl font-black italic">12,100 <span class="text-[10px] text-gray-500 uppercase not-italic">XP</span></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Main Rankings Table -->
+    <main class="max-w-4xl mx-auto px-6">
+        <div class="glass-panel rounded-[2.5rem] overflow-hidden border border-white/5">
+            <div class="px-8 py-6 border-b border-white/5 flex justify-between items-center bg-white/5">
+                <span class="text-xs font-black uppercase tracking-widest text-gray-500">Rank & User</span>
+                <span class="text-xs font-black uppercase tracking-widest text-gray-500">Experience Points</span>
+            </div>
+
+            <div class="divide-y divide-white/5">
+                <!-- Rank Item -->
+                <div class="rank-row px-8 py-6 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <span class="font-bold text-gray-500 w-4">4</span>
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Kim" class="w-10 h-10 rounded-full bg-gray-800" alt="user">
+                        <div>
+                            <p class="font-bold">Kim_Codes</p>
+                            <span class="text-[10px] font-black text-blue-500 uppercase">Frontend Ninja</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-8">
+                        <div class="hidden sm:block text-right">
+                            <div class="flex gap-1">
+                                <i class="fas fa-fire text-orange-500 text-[10px]"></i>
+                                <i class="fas fa-fire text-orange-500 text-[10px]"></i>
+                                <i class="fas fa-fire text-orange-500 text-[10px]"></i>
+                            </div>
+                        </div>
+                        <span class="font-black text-lg italic">9,400 <span class="text-[10px] text-gray-600 not-italic">XP</span></span>
+                    </div>
+                </div>
+
+                <!-- Rank Item (The User) -->
+                <div class="rank-row px-8 py-6 flex items-center justify-between cursor-pointer bg-blue-600/10 border-l-4 border-blue-600">
+                    <div class="flex items-center gap-6">
+                        <span class="font-bold text-blue-500 w-4">5</span>
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=You" class="w-10 h-10 rounded-full bg-blue-600 p-0.5" alt="user">
+                        <div>
+                            <p class="font-bold">You (Mastermind)</p>
+                            <span class="text-[10px] font-black text-blue-500 uppercase">The Apprentice</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-8">
+                        <span class="font-black text-lg italic text-blue-400">8,220 <span class="text-[10px] text-gray-600 not-italic">XP</span></span>
+                    </div>
+                </div>
+
+                <!-- Rank Item -->
+                <div class="rank-row px-8 py-6 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <span class="font-bold text-gray-500 w-4">6</span>
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Dave" class="w-10 h-10 rounded-full bg-gray-800" alt="user">
+                        <div>
+                            <p class="font-bold">Dave_Cyber</p>
+                            <span class="text-[10px] font-black text-blue-500 uppercase">Script Kiddy</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-8">
+                        <span class="font-black text-lg italic">7,900 <span class="text-[10px] text-gray-600 not-italic">XP</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Message -->
+            <div class="p-8 text-center bg-white/5 border-t border-white/5">
+                <p class="text-sm text-gray-400">Keep learning to climb the ranks! <i class="fas fa-rocket ml-2 text-blue-500"></i></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating "My Rank" Bar (Mobile/Sticky) -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] md:w-auto z-50">
+        <div class="glass-panel p-4 rounded-3xl border-blue-600/50 flex items-center gap-6 shadow-2xl">
+            <div class="flex items-center gap-3 pr-6 border-r border-white/10">
+                <div class="text-[10px] font-bold text-gray-500 uppercase">Your Rank</div>
+                <div class="text-2xl font-black text-blue-500">#5</div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">XP to Rank Up</div>
+                <div class="w-32 h-2 bg-gray-800 rounded-full overflow-hidden">
+                    <div class="bg-blue-600 h-full w-[65%]"></div>
+                </div>
+                <div class="text-xs font-bold text-blue-400">1,180</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

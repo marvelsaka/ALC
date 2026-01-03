@@ -1,0 +1,256 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges | Aexir LC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #05070a;
+            color: #ffffff;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.02);
+        }
+
+        .challenge-tag {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .diff-easy { color: #4ade80; background: rgba(74, 222, 128, 0.1); }
+        .diff-medium { color: #fbbf24; background: rgba(251, 191, 36, 0.1); }
+        .diff-boss { color: #f87171; background: rgba(248, 113, 113, 0.1); }
+
+        .leaderboard-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #05070a;
+            margin-left: -8px;
+        }
+
+        .timer-glow {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { text-shadow: 0 0 0px rgba(248, 113, 113, 0); }
+            50% { text-shadow: 0 0 10px rgba(248, 113, 113, 0.5); }
+            100% { text-shadow: 0 0 0px rgba(248, 113, 113, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Navbar -->
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+            <div class="bg-blue-600 p-2 rounded-xl">
+                <i class="fas fa-trophy text-white"></i>
+            </div>
+            <span class="text-xl font-extrabold">AEXIR <span class="text-blue-500">LC</span></span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="text-right hidden sm:block">
+                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Global Rank</p>
+                <p class="text-sm font-black">#1,204</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-500 p-0.5">
+                <div class="w-full h-full bg-[#05070a] rounded-full flex items-center justify-center">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-8 h-8" alt="avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="max-w-7xl mx-auto px-6 pt-12 pb-8">
+        <h1 class="text-4xl md:text-6xl font-black mb-4 italic">PROVE YOU <br><span class="text-blue-500">ACTUALLY KNOW</span> THIS.</h1>
+        <p class="text-gray-400 max-w-xl text-lg mb-10">Stop watching tutorials. Start winning battles. Solve real-world challenges, earn massive XP, and dominate the boards.</p>
+        
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-3 overflow-x-auto pb-4">
+            <button class="px-6 py-2 bg-blue-600 text-white rounded-full font-bold text-sm">All Battles</button>
+            <button class="px-6 py-2 bg-white/5 border border-white/10 rounded-full font-bold text-sm hover:bg-white/10 transition">Web Dev</button>
+            <button class="px-6 py-2 bg-white/5 border border-white/10 rounded-full font-bold text-sm hover:bg-white/10 transition">Design</button>
+            <button class="px-6 py-2 bg-white/5 border border-white/10 rounded-full font-bold text-sm hover:bg-white/10 transition">AI/Data</button>
+            <button class="px-6 py-2 bg-white/5 border border-white/10 rounded-full font-bold text-sm hover:bg-white/10 transition">Cybersec</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Challenge Card: Timed -->
+        <div class="glass-card rounded-[2.5rem] p-8 flex flex-col border-red-500/20 shadow-2xl shadow-red-500/5">
+            <div class="flex justify-between items-start mb-6">
+                <span class="challenge-tag diff-boss">Boss Level</span>
+                <div class="flex items-center gap-2 text-red-400 font-black text-xs timer-glow">
+                    <i class="fas fa-clock"></i> 08:42:12 LEFT
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-extrabold mb-2">The Zero-Day Patch</h3>
+            <p class="text-gray-400 text-sm mb-6">Find and fix the SQL injection vulnerability in this simulated banking API before time runs out.</p>
+            
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-blue-500/10 px-3 py-2 rounded-xl border border-blue-500/20">
+                    <span class="text-blue-400 font-black text-sm">+1,200 XP</span>
+                </div>
+                <div class="bg-purple-500/10 px-3 py-2 rounded-xl border border-purple-500/20">
+                    <span class="text-purple-400 font-black text-sm">Cybersec</span>
+                </div>
+            </div>
+
+            <!-- Mini Leaderboard -->
+            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                <div class="flex flex-col">
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-2">Top Contenders</span>
+                    <div class="flex items-center">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=A" class="leaderboard-avatar" alt="user">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=B" class="leaderboard-avatar" alt="user">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=C" class="leaderboard-avatar" alt="user">
+                        <span class="text-[10px] font-bold text-gray-400 ml-3">+42 Others</span>
+                    </div>
+                </div>
+                <button class="bg-white text-black px-6 py-3 rounded-2xl font-bold text-sm hover:bg-red-500 hover:text-white transition-all">
+                    Enter Raid
+                </button>
+            </div>
+        </div>
+
+        <!-- Challenge Card: Evergreen -->
+        <div class="glass-card rounded-[2.5rem] p-8 flex flex-col">
+            <div class="flex justify-between items-start mb-6">
+                <span class="challenge-tag diff-easy">Starter</span>
+                <span class="text-gray-500 font-bold text-[10px] uppercase tracking-widest">Open Ended</span>
+            </div>
+            
+            <h3 class="text-2xl font-extrabold mb-2">Neumorphic Magic</h3>
+            <p class="text-gray-400 text-sm mb-6">Build a music player UI using only soft shadows and light. No external images allowed!</p>
+            
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-blue-500/10 px-3 py-2 rounded-xl border border-blue-500/20">
+                    <span class="text-blue-400 font-black text-sm">+400 XP</span>
+                </div>
+                <div class="bg-pink-500/10 px-3 py-2 rounded-xl border border-pink-500/20">
+                    <span class="text-pink-400 font-black text-sm">Product Design</span>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                <div class="flex flex-col">
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-2">Most Recent Win</span>
+                    <div class="flex items-center gap-2">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" class="w-5 h-5 rounded-full" alt="user">
+                        <span class="text-xs font-bold text-gray-300">Sarah_UX</span>
+                    </div>
+                </div>
+                <button class="bg-blue-600 text-white px-6 py-3 rounded-2xl font-bold text-sm hover:bg-blue-500 transition-all">
+                    Start Prep
+                </button>
+            </div>
+        </div>
+
+        <!-- Challenge Card: Medium -->
+        <div class="glass-card rounded-[2.5rem] p-8 flex flex-col">
+            <div class="flex justify-between items-start mb-6">
+                <span class="challenge-tag diff-medium">Intermediate</span>
+                <div class="flex items-center gap-2 text-yellow-400 font-black text-xs">
+                    <i class="fas fa-users"></i> 156 ACTIVE
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-extrabold mb-2">Prompt Engineer Pro</h3>
+            <p class="text-gray-400 text-sm mb-6">Write a single prompt that forces an LLM to generate a full functional Snake game in Python.</p>
+            
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-blue-500/10 px-3 py-2 rounded-xl border border-blue-500/20">
+                    <span class="text-blue-400 font-black text-sm">+750 XP</span>
+                </div>
+                <div class="bg-orange-500/10 px-3 py-2 rounded-xl border border-orange-500/20">
+                    <span class="text-orange-400 font-black text-sm">AI Mastery</span>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                <div class="flex flex-col">
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-2">Best Solution</span>
+                    <div class="flex items-center gap-2">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Bot" class="w-5 h-5 rounded-full" alt="user">
+                        <span class="text-xs font-bold text-gray-300">PromptKing</span>
+                    </div>
+                </div>
+                <button class="bg-white text-black px-6 py-3 rounded-2xl font-bold text-sm hover:bg-orange-500 hover:text-white transition-all">
+                    Attempt
+                </button>
+            </div>
+        </div>
+
+        <!-- Challenge Card: Video Editing (Timed) -->
+        <div class="glass-card rounded-[2.5rem] p-8 flex flex-col border-red-500/20">
+            <div class="flex justify-between items-start mb-6">
+                <span class="challenge-tag diff-boss">Hard Mode</span>
+                <div class="flex items-center gap-2 text-red-400 font-black text-xs timer-glow">
+                    <i class="fas fa-clock"></i> 2D 04H LEFT
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-extrabold mb-2">60s Cinematic Reel</h3>
+            <p class="text-gray-400 text-sm mb-6">Use the raw footage provided to create a high-energy transition reel for a tech brand.</p>
+            
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-blue-500/10 px-3 py-2 rounded-xl border border-blue-500/20">
+                    <span class="text-blue-400 font-black text-sm">+900 XP</span>
+                </div>
+                <div class="bg-red-500/10 px-3 py-2 rounded-xl border border-red-500/20">
+                    <span class="text-red-400 font-black text-sm">Video Editing</span>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                <div class="flex flex-col">
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-2">Prize Pool</span>
+                    <span class="text-xs font-bold text-yellow-500"><i class="fas fa-bolt"></i> Premium Badge</span>
+                </div>
+                <button class="bg-white text-black px-6 py-3 rounded-2xl font-bold text-sm hover:bg-red-500 hover:text-white transition-all">
+                    Download Assets
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Global CTA -->
+    <div class="max-w-7xl mx-auto px-6 mt-20">
+        <div class="bg-blue-600 rounded-[3rem] p-12 text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+            <h2 class="text-4xl font-black mb-4">Want to submit your own challenge?</h2>
+            <p class="text-blue-100 mb-8 max-w-lg mx-auto">Top contributors whose challenges get featured earn the <strong>Grandmaster Architect</strong> badge and a share of community XP.</p>
+            <button class="bg-white text-blue-600 px-10 py-4 rounded-2xl font-black hover:scale-105 transition-all">
+                Submit via GitHub <i class="fab fa-github ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

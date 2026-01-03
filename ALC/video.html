@@ -1,0 +1,243 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Video Editing Skill Tree | Aexir LC</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #05070a;
+      color: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      background: rgba(239, 68, 68, 0.05);
+      border-color: rgba(239, 68, 68, 0.45);
+      transform: translateY(-5px);
+    }
+
+    .stage-badge {
+      background: linear-gradient(90deg, #ef4444 0%, #b91c1c 100%);
+    }
+
+    #loader {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #05070a;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scanline {
+      width: 200px;
+      height: 2px;
+      background: #ef4444;
+      box-shadow: 0 0 20px #ef4444;
+      animation: scan 1.5s infinite;
+    }
+
+    @keyframes scan {
+      0% { transform: translateY(-20px); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(20px); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body class="pb-20">
+
+<!-- Loader -->
+<div id="loader">
+  <div class="scanline mb-8"></div>
+  <h2 class="text-red-500 font-black tracking-widest uppercase animate-pulse">
+    Loading Timeline…
+  </h2>
+  <p class="text-gray-600 text-xs mt-2 uppercase font-bold tracking-tighter">
+    Rendering cinematic workflow
+  </p>
+</div>
+
+<!-- Header -->
+<header class="max-w-7xl mx-auto px-6 py-12">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="px-3 py-1 bg-red-500/10 text-red-400 text-[10px] font-black uppercase tracking-widest rounded-lg border border-red-500/20">
+          Path: Visual Storyteller
+        </span>
+        <span class="text-gray-600 text-[10px] font-black uppercase tracking-widest">
+          Difficulty: ⭐⭐⭐
+        </span>
+      </div>
+
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter">
+        Video Editing <br>
+        <span class="text-red-500 italic">Curriculum.</span>
+      </h1>
+    </div>
+
+    <div class="glass-card p-6 rounded-[2rem] flex items-center gap-6">
+      <div class="text-right">
+        <p class="text-[10px] font-bold text-gray-500 uppercase">Your Progress</p>
+        <p class="text-xl font-black">Stage 1 / 5</p>
+      </div>
+      <div class="w-16 h-16 rounded-2xl bg-red-600/20 border border-red-500/30 flex items-center justify-center">
+        <i class="fas fa-film text-2xl text-red-400"></i>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Content -->
+<main class="max-w-7xl mx-auto px-6 space-y-20">
+
+<!-- STAGE 1 -->
+<section>
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-14 h-14 rounded-2xl stage-badge flex items-center justify-center shadow-lg shadow-red-500/20">
+      <span class="font-black text-xl">01</span>
+    </div>
+    <div>
+      <h2 class="text-2xl font-black uppercase italic">Foundations</h2>
+      <p class="text-gray-500 text-sm">Editing mindset, tools, and workflow.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <div class="glass-card p-8 rounded-[2rem] group cursor-pointer" onclick="goToLab('Timeline Basics')">
+      <div class="flex justify-between items-start mb-6">
+        <i class="fas fa-layer-group text-3xl text-red-400"></i>
+        <span class="text-[10px] font-black text-green-500 bg-green-500/10 px-2 py-1 rounded">MASTERED</span>
+      </div>
+      <h3 class="text-xl font-bold mb-2 group-hover:text-red-400 transition">Timeline Basics</h3>
+      <p class="text-gray-500 text-sm mb-6">
+        Cuts, tracks, snapping, and timeline control.
+      </p>
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-gray-400">250 XP</span>
+        <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-red-600 transition">
+          <i class="fas fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card p-8 rounded-[2rem] group cursor-pointer" onclick="goToLab('Premiere Pro')">
+      <div class="flex justify-between items-start mb-6">
+        <i class="fas fa-clapperboard text-3xl text-red-400"></i>
+        <span class="text-[10px] font-black text-red-500 bg-red-500/10 px-2 py-1 rounded">STAGE 1</span>
+      </div>
+      <h3 class="text-xl font-bold mb-2 group-hover:text-red-400 transition">Premiere Pro UI</h3>
+      <p class="text-gray-500 text-sm mb-6">
+        Panels, shortcuts, and professional setup.
+      </p>
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-gray-400">300 XP</span>
+        <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-red-600 transition">
+          <i class="fas fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card p-8 rounded-[2rem] group cursor-pointer" onclick="goToLab('Story Editing')">
+      <div class="flex justify-between items-start mb-6">
+        <i class="fas fa-book-open text-3xl text-red-400"></i>
+      </div>
+      <h3 class="text-xl font-bold mb-2 group-hover:text-red-400 transition">Editing for Story</h3>
+      <p class="text-gray-500 text-sm mb-6">
+        Pacing, rhythm, and emotional flow.
+      </p>
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-gray-400">350 XP</span>
+        <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-red-600 transition">
+          <i class="fas fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STAGE 2 -->
+<section>
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-14 h-14 rounded-2xl stage-badge flex items-center justify-center shadow-lg shadow-red-500/20">
+      <span class="font-black text-xl">02</span>
+    </div>
+    <div>
+      <h2 class="text-2xl font-black uppercase italic">Cinematic Control</h2>
+      <p class="text-gray-500 text-sm">Color, sound, and motion.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <div class="glass-card p-8 rounded-[2rem] border-red-500/30 bg-red-500/5">
+      <div class="flex justify-between items-start mb-6">
+        <i class="fas fa-palette text-3xl text-red-400"></i>
+        <span class="text-[10px] font-black text-red-500 bg-red-500/20 px-2 py-1 rounded">CURRENT QUEST</span>
+      </div>
+      <h3 class="text-xl font-bold mb-2 text-red-400">Color Grading</h3>
+      <p class="text-gray-300 text-sm mb-6">
+        Lumetri, contrast, mood, and film looks.
+      </p>
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-red-400">500 XP</span>
+        <button class="px-4 py-2 bg-red-600 rounded-xl text-xs font-black">
+          RESUME
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card p-8 rounded-[2rem] group cursor-pointer">
+      <i class="fas fa-wave-square text-3xl text-red-400 mb-6"></i>
+      <h3 class="text-xl font-bold mb-2 group-hover:text-red-400">Sound Design</h3>
+      <p class="text-gray-500 text-sm mb-6">
+        Dialogue cleanup, SFX, and music.
+      </p>
+    </div>
+
+    <div class="glass-card p-8 rounded-[2rem] group cursor-pointer">
+      <i class="fas fa-bolt text-3xl text-red-400 mb-6"></i>
+      <h3 class="text-xl font-bold mb-2 group-hover:text-red-400">Transitions & FX</h3>
+      <p class="text-gray-500 text-sm mb-6">
+        Motion, speed ramps, and effects.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<script>
+  function goToLab(topic) {
+    const loader = document.getElementById('loader');
+    loader.style.display = 'flex';
+
+    setTimeout(() => {
+      loader.style.display = 'none';
+      alert(`Launching Video Editing Lab:\n\n${topic}`);
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>

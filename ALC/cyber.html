@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cybersecurity Roadmap | Aexir Learning Community</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #05070a;
+      color: #e5e7eb;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(34,197,94,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(16,185,129,0.06) 0%, transparent 40%);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(
+        to bottom,
+        #22c55e 0%,
+        #22c55e 45%,
+        #1e293b 45%,
+        #1e293b 100%
+      );
+    }
+
+    .pulse {
+      animation: pulse-green 2s infinite;
+    }
+
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); }
+      70% { box-shadow: 0 0 0 18px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+
+    .boss {
+      background: linear-gradient(135deg, #22c55e 0%, #059669 100%);
+    }
+  </style>
+</head>
+
+<body class="pb-24">
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 glass px-6 py-4 border-b border-white/10">
+  <div class="max-w-5xl mx-auto flex justify-between items-center">
+
+    <div class="flex items-center gap-4">
+      <a href="alc.html" class="text-gray-400 hover:text-white">
+        <i class="fas fa-chevron-left"></i>
+      </a>
+      <div>
+        <h1 class="text-xs uppercase font-bold tracking-widest text-green-400">
+          Cybersecurity
+        </h1>
+        <p class="text-[11px] text-gray-500">Path: Security Analyst</p>
+      </div>
+    </div>
+
+    <div class="hidden md:flex flex-col items-end gap-1 w-64">
+      <div class="flex justify-between w-full text-[10px] font-bold uppercase">
+        <span>System Integrity</span>
+        <span>25%</span>
+      </div>
+      <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
+        <div class="bg-green-500 h-full w-[25%] shadow-[0_0_12px_rgba(34,197,94,0.6)]"></div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="text-right hidden sm:block">
+        <p class="text-[10px] text-gray-500 font-bold">CLEARANCE</p>
+        <p class="text-xs font-bold text-green-400">Junior Defender</p>
+      </div>
+      <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-green-500 to-emerald-600 border border-white/20"></div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="max-w-3xl mx-auto px-6 pt-16 pb-12 text-center">
+  <div class="inline-block px-4 py-1 rounded-full bg-green-500/10 text-green-400 text-[10px] font-bold uppercase mb-4 border border-green-500/20">
+    Current Mission: Defend the System
+  </div>
+
+  <h2 class="text-4xl md:text-5xl font-extrabold mb-4">
+    Cyber<span class="text-green-500">security</span> Defense
+  </h2>
+
+  <p class="text-gray-400">
+    Understand threats, exploit weaknesses,
+    and protect systems like a real analyst.
+  </p>
+
+  <button class="mt-8 px-8 py-4 bg-green-600 hover:bg-green-500 rounded-2xl font-bold transition-all hover:scale-105 shadow-xl shadow-green-900/40">
+    Start Mission: Security Basics
+  </button>
+</header>
+
+<!-- ROADMAP -->
+<section class="max-w-5xl mx-auto px-6 relative mt-12">
+  <div class="timeline"></div>
+
+  <!-- MODULE 1 -->
+  <div class="relative mb-24">
+    <div class="flex flex-col items-center">
+
+      <div class="glass px-6 py-2 rounded-full mb-12 border-green-500/40">
+        <span class="text-xs font-black uppercase text-green-400">
+          Module 1: Foundations
+        </span>
+      </div>
+
+      <div class="space-y-16 w-full max-w-lg">
+
+        <div class="flex items-center gap-8">
+          <div class="flex-1 text-right opacity-50">
+            <h4 class="font-bold">Intro to Cybersecurity</h4>
+            <p class="text-xs text-gray-500">Completed • 150 XP</p>
+          </div>
+          <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+            <i class="fas fa-check text-white"></i>
+          </div>
+          <div class="flex-1"></div>
+        </div>
+
+        <div class="flex items-center gap-8">
+          <div class="flex-1"></div>
+          <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+            <i class="fas fa-check text-white"></i>
+          </div>
+          <div class="flex-1 opacity-50">
+            <h4 class="font-bold">Threat Models</h4>
+            <p class="text-xs text-gray-500">Completed • 200 XP</p>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <div class="boss w-20 h-20 rounded-[2rem] rotate-45 flex items-center justify-center shadow-lg">
+            <i class="fas fa-shield-halved text-2xl text-white -rotate-45"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div class="relative mb-24">
+    <div class="flex flex-col items-center">
+
+      <div class="glass px-6 py-2 rounded-full mb-12 border-green-500/40 bg-green-500/10">
+        <span class="text-xs font-black uppercase text-green-400">
+          Module 2: Attacks & Defense
+        </span>
+      </div>
+
+      <div class="space-y-16 w-full max-w-lg">
+
+        <div class="flex items-center gap-8">
+          <div class="flex-1 text-right">
+            <h4 class="font-bold text-green-400">Phishing Attacks</h4>
+            <p class="text-xs text-gray-400">Active Mission • 25 mins</p>
+          </div>
+          <div class="w-16 h-16 bg-green-600 rounded-full pulse flex items-center justify-center cursor-pointer">
+            <i class="fas fa-play text-white ml-1"></i>
+          </div>
+          <div class="flex-1">
+            <div class="glass p-3 rounded-xl inline-block">
+              <p class="text-xs font-bold text-yellow-400">+600 XP</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-8 opacity-40">
+          <div class="flex-1"></div>
+          <div class="w-12 h-12 rounded-full bg-gray-800 border border-gray-700 flex items-center justify-center">
+            <i class="fas fa-lock text-gray-500"></i>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-bold">Malware Analysis</h4>
+            <p class="text-xs text-gray-500">Locked • 40 mins</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL BOSS -->
+  <div class="flex flex-col items-center pt-12">
+    <div class="w-24 h-24 rounded-3xl bg-gradient-to-b from-green-500 to-emerald-600 flex items-center justify-center opacity-40 shadow-2xl">
+      <i class="fas fa-network-wired text-4xl text-white"></i>
+    </div>
+    <h3 class="mt-6 font-bold text-gray-600">
+      Secure a Vulnerable Network
+    </h3>
+  </div>
+
+</section>
+
+<!-- FLOATING CTA -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] md:w-auto z-50">
+  <div class="glass p-2 rounded-3xl flex items-center gap-4 border-green-500/20 shadow-2xl">
+    <div class="pl-4 hidden sm:block">
+      <p class="text-[10px] uppercase text-gray-500 font-bold">Reward</p>
+      <p class="text-xs font-bold">Defender Badge</p>
+    </div>
+    <a href="sec.html"><button class="bg-green-600 px-8 py-4 rounded-2xl font-extrabold hover:bg-green-500 transition-all flex items-center gap-2">
+      CONTINUE MISSION <i class="fas fa-arrow-right"></i>
+    </button></a>
+  </div>
+</div>
+
+</body>
+</html>

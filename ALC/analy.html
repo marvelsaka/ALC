@@ -1,0 +1,249 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis Skill Tree | Aexir LC</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050807;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(20, 184, 166, 0.06);
+            border-color: rgba(20, 184, 166, 0.45);
+            transform: translateY(-5px);
+        }
+
+        .stage-badge {
+            background: linear-gradient(90deg, #14b8a6 0%, #2dd4bf 100%);
+        }
+
+        /* Loader */
+        #loader {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: #050807;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scanline {
+            width: 200px;
+            height: 2px;
+            background: #14b8a6;
+            box-shadow: 0 0 20px #14b8a6;
+            animation: scan 1.5s infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-20px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(20px); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body class="pb-20">
+
+<!-- Loader -->
+<div id="loader" class="flex">
+    <div class="scanline mb-8"></div>
+    <h2 class="text-teal-400 font-black tracking-widest uppercase animate-pulse">
+        Crunching Data Streams...
+    </h2>
+    <p class="text-gray-600 text-xs mt-2 uppercase font-bold tracking-tight">
+        Normalizing datasets
+    </p>
+</div>
+
+<!-- Header -->
+<header class="max-w-7xl mx-auto px-6 py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 bg-teal-500/10 text-teal-400 text-[10px] font-black uppercase tracking-widest rounded-lg border border-teal-500/20">
+                    Path: Data Analyst
+                </span>
+                <span class="text-gray-600 text-[10px] font-black uppercase tracking-widest">
+                    Difficulty: ⭐⭐⭐
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter">
+                Data Analysis <br>
+                <span class="text-teal-400 italic">Curriculum.</span>
+            </h1>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem] flex items-center gap-6">
+            <div class="text-right">
+                <p class="text-[10px] font-bold text-gray-500 uppercase">Insight Level</p>
+                <p class="text-xl font-black">Stage 1 / 5</p>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-teal-600/20 border border-teal-500/30 flex items-center justify-center">
+                <i class="fas fa-chart-line text-2xl text-teal-400"></i>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Content -->
+<main class="max-w-7xl mx-auto px-6 space-y-20">
+
+    <!-- STAGE 1 -->
+    <section>
+        <div class="flex items-center gap-4 mb-10">
+            <div class="w-14 h-14 rounded-2xl stage-badge flex items-center justify-center shadow-lg shadow-teal-500/20">
+                <span class="font-black text-xl">01</span>
+            </div>
+            <div>
+                <h2 class="text-2xl font-black uppercase italic">Data Foundations</h2>
+                <p class="text-gray-500 text-sm">Understanding data, metrics, and thinking analytically.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="glass-card p-8 rounded-[2rem] group cursor-pointer" onclick="goToLab('Intro to Data')">
+                <div class="flex justify-between mb-6">
+                    <i class="fas fa-database text-3xl text-teal-400"></i>
+                    <span class="text-[10px] font-black text-green-500 bg-green-500/10 px-2 py-1 rounded">
+                        MASTERED
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-teal-400 transition">
+                    What is Data?
+                </h3>
+                <p class="text-gray-500 text-sm mb-6">
+                    Structured vs unstructured data, types, and sources.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-gray-400">⚡ 250 XP</span>
+                    <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-teal-600 transition">
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2rem] group cursor-pointer" onclick="goToLab('Spreadsheet Basics')">
+                <div class="flex justify-between mb-6">
+                    <i class="fas fa-table text-3xl text-cyan-400"></i>
+                    <span class="text-[10px] font-black text-teal-400 bg-teal-500/10 px-2 py-1 rounded">
+                        STAGE 1
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-teal-400 transition">
+                    Spreadsheets
+                </h3>
+                <p class="text-gray-500 text-sm mb-6">
+                    Excel, Google Sheets, formulas, and logic.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-gray-400">⚡ 300 XP</span>
+                    <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-teal-600 transition">
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2rem] group cursor-pointer" onclick="goToLab('Data Cleaning')">
+                <div class="flex justify-between mb-6">
+                    <i class="fas fa-broom text-3xl text-emerald-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-teal-400 transition">
+                    Data Cleaning
+                </h3>
+                <p class="text-gray-500 text-sm mb-6">
+                    Missing values, duplicates, normalization.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-gray-400">⚡ 400 XP</span>
+                    <button class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-teal-600 transition">
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section>
+        <div class="flex items-center gap-4 mb-10">
+            <div class="w-14 h-14 rounded-2xl stage-badge flex items-center justify-center">
+                <span class="font-black text-xl">02</span>
+            </div>
+            <div>
+                <h2 class="text-2xl font-black uppercase italic">Analysis & Querying</h2>
+                <p class="text-gray-500 text-sm">Extracting meaning from raw information.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="glass-card p-8 rounded-[2rem] bg-teal-500/5 border-teal-500/30 group cursor-pointer" onclick="goToLab('SQL Basics')">
+                <div class="flex justify-between mb-6">
+                    <i class="fas fa-code text-3xl text-teal-400"></i>
+                    <span class="text-[10px] font-black text-teal-400 bg-teal-500/20 px-2 py-1 rounded">
+                        CURRENT QUEST
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-teal-300">
+                    SQL Fundamentals
+                </h3>
+                <p class="text-gray-300 text-sm mb-6">
+                    SELECT, WHERE, JOIN, GROUP BY.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-teal-400">🔥 500 XP</span>
+                    <button class="px-4 py-2 bg-teal-600 rounded-xl text-xs font-black">
+                        RESUME
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2rem] group cursor-pointer">
+                <h3 class="font-bold text-gray-500">Exploratory Analysis</h3>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2rem] group cursor-pointer">
+                <h3 class="font-bold text-gray-500">Statistical Thinking</h3>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<script>
+function goToLab(topic) {
+    const loader = document.getElementById('loader');
+    loader.style.display = 'flex';
+
+    setTimeout(() => {
+        loader.style.display = 'none';
+        alert(`Launching Data Lab:\n\n${topic}`);
+    }, 1800);
+}
+</script>
+
+</body>
+</html>

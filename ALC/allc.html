@@ -1,0 +1,324 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Skill Paths | Aexir Learning Community</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .filter-btn.active {
+            background-color: var(--accent-blue);
+            color: white;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .difficulty-tag {
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(60px);
+        }
+
+        /* Modal Blur */
+        #communityModal.hidden { display: none; }
+        #communityModal.flex { display: flex; }
+    </style>
+</head>
+<body class="overflow-x-hidden min-h-screen">
+
+    <div class="bg-glow top-[-10%] left-[-10%]"></div>
+    <div class="bg-glow bottom-[-10%] right-[-10%]"></div>
+
+    <!-- Navigation -->
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto sticky top-0 z-40 backdrop-blur-md">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.reload()">
+            <div class="bg-blue-600 p-2 rounded-xl shadow-lg shadow-blue-900/40">
+                <i class="fas fa-bolt text-white"></i>
+            </div>
+            <span class="text-xl font-extrabold tracking-tighter">AEXIR <span class="text-blue-500">LC</span></span>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="text-sm font-bold text-gray-400 hover:text-white transition">My Library</button>
+            <button onclick="toggleModal()" class="bg-white text-black px-6 py-2.5 rounded-full font-bold text-sm hover:scale-105 transition-all active:scale-95">
+                Join Community
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header & Filters -->
+    <header class="max-w-7xl mx-auto px-6 pt-16 pb-12 text-center fade-in">
+        <h1 class="text-4xl md:text-6xl font-black mb-6">Choose Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Skill Path</span></h1>
+        <p class="text-gray-400 text-lg max-w-xl mx-auto mb-10">
+            No intimidation. No boring lectures. Just path-based learning with instant labs. Pick a skill and level up.
+        </p>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <button onclick="filterSkills('all')" class="filter-btn active px-6 py-2.5 rounded-full font-bold text-sm border border-gray-800 transition-all">All Skills</button>
+            <button onclick="filterSkills('beginner')" class="filter-btn px-6 py-2.5 rounded-full font-bold text-sm border border-gray-800 transition-all text-gray-400">Beginner</button>
+            <button onclick="filterSkills('intermediate')" class="filter-btn px-6 py-2.5 rounded-full font-bold text-sm border border-gray-800 transition-all text-gray-400">Intermediate</button>
+            <button onclick="filterSkills('advanced')" class="filter-btn px-6 py-2.5 rounded-full font-bold text-sm border border-gray-800 transition-all text-gray-400">Advanced</button>
+        </div>
+    </header>
+
+    <!-- Skill Cards Grid -->
+    <main class="max-w-7xl mx-auto px-6 pb-24">
+        <div id="skillGrid" class="skill-grid">
+            
+            <!-- Web Dev -->
+            <div class="skill-card glass-card p-8 rounded-[2.5rem] flex flex-col" data-difficulty="beginner">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-code text-2xl text-blue-400"></i>
+                    </div>
+                    <span class="difficulty-tag bg-green-500/10 text-green-400">Beginner friendly</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Web Development</h3>
+                <div class="flex items-center gap-4 text-xs text-gray-500 mb-6">
+                    <span><i class="far fa-clock mr-1"></i> 40h approx.</span>
+                    <span><i class="fas fa-fire mr-1 text-orange-500"></i> +2,500 XP</span>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 mb-8">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-2 tracking-widest">What you'll build</p>
+                    <p class="text-sm font-medium">A Pixel-Perfect Portfolio & a Netflix Clone with React.</p>
+                </div>
+                <button onclick="triggerJoinGate()" class="mt-auto w-full py-4 bg-white text-black font-bold rounded-2xl hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                    View Roadmap <i class="fas fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Video Editing -->
+            <div class="skill-card glass-card p-8 rounded-[2.5rem] flex flex-col" data-difficulty="beginner">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-red-500/20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-play text-2xl text-red-400"></i>
+                    </div>
+                    <span class="difficulty-tag bg-green-500/10 text-green-400">Beginner friendly</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Video Editing</h3>
+                <div class="flex items-center gap-4 text-xs text-gray-500 mb-6">
+                    <span><i class="far fa-clock mr-1"></i> 25h approx.</span>
+                    <span><i class="fas fa-fire mr-1 text-orange-500"></i> +1,800 XP</span>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 mb-8">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-2 tracking-widest">What you'll build</p>
+                    <p class="text-sm font-medium">A Cinematic Travel Vlog & 3 Viral TikTok Ad Templates.</p>
+                </div>
+                <button onclick="triggerJoinGate()" class="mt-auto w-full py-4 bg-white text-black font-bold rounded-2xl hover:bg-red-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                    View Roadmap <i class="fas fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+
+            <!-- AI Mastery -->
+            <div class="skill-card glass-card p-8 rounded-[2.5rem] flex flex-col" data-difficulty="intermediate">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-orange-500/20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-robot text-2xl text-orange-400"></i>
+                    </div>
+                    <span class="difficulty-tag bg-blue-500/10 text-blue-400">Intermediate</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">AI Mastery</h3>
+                <div class="flex items-center gap-4 text-xs text-gray-500 mb-6">
+                    <span><i class="far fa-clock mr-1"></i> 35h approx.</span>
+                    <span><i class="fas fa-fire mr-1 text-orange-500"></i> +3,200 XP</span>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 mb-8">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-2 tracking-widest">What you'll build</p>
+                    <p class="text-sm font-medium">A Custom AI Chatbot using OpenAI API & Python.</p>
+                </div>
+                <button onclick="triggerJoinGate()" class="mt-auto w-full py-4 bg-white text-black font-bold rounded-2xl hover:bg-orange-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                    View Roadmap <i class="fas fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Product Design -->
+            <div class="skill-card glass-card p-8 rounded-[2.5rem] flex flex-col" data-difficulty="intermediate">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-purple-500/20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-pen-nib text-2xl text-purple-400"></i>
+                    </div>
+                    <span class="difficulty-tag bg-blue-500/10 text-blue-400">Intermediate</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Product Design</h3>
+                <div class="flex items-center gap-4 text-xs text-gray-500 mb-6">
+                    <span><i class="far fa-clock mr-1"></i> 45h approx.</span>
+                    <span><i class="fas fa-fire mr-1 text-orange-500"></i> +2,800 XP</span>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 mb-8">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-2 tracking-widest">What you'll build</p>
+                    <p class="text-sm font-medium">Full UI/UX Case Study for a Neobank App in Figma.</p>
+                </div>
+                <button onclick="triggerJoinGate()" class="mt-auto w-full py-4 bg-white text-black font-bold rounded-2xl hover:bg-purple-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                    View Roadmap <i class="fas fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Cybersecurity -->
+            <div class="skill-card glass-card p-8 rounded-[2.5rem] flex flex-col" data-difficulty="advanced">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-cyan-500/20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-user-secret text-2xl text-cyan-400"></i>
+                    </div>
+                    <span class="difficulty-tag bg-red-500/10 text-red-400">Advanced</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Cybersecurity</h3>
+                <div class="flex items-center gap-4 text-xs text-gray-500 mb-6">
+                    <span><i class="far fa-clock mr-1"></i> 60h approx.</span>
+                    <span><i class="fas fa-fire mr-1 text-orange-500"></i> +5,000 XP</span>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 mb-8">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-2 tracking-widest">What you'll build</p>
+                    <p class="text-sm font-medium">A Pen-testing Report for a Vulnerable Network Lab.</p>
+                </div>
+                <button onclick="triggerJoinGate()" class="mt-auto w-full py-4 bg-white text-black font-bold rounded-2xl hover:bg-cyan-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                    View Roadmap <i class="fas fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Data Analysis -->
+            <div class="skill-card glass-card p-8 rounded-[2.5rem] flex flex-col" data-difficulty="beginner">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-yellow-500/20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-chart-line text-2xl text-yellow-400"></i>
+                    </div>
+                    <span class="difficulty-tag bg-green-500/10 text-green-400">Beginner friendly</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Data Analysis</h3>
+                <div class="flex items-center gap-4 text-xs text-gray-500 mb-6">
+                    <span><i class="far fa-clock mr-1"></i> 20h approx.</span>
+                    <span><i class="fas fa-fire mr-1 text-orange-500"></i> +1,500 XP</span>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 mb-8">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-2 tracking-widest">What you'll build</p>
+                    <p class="text-sm font-medium">E-commerce Sales Dashboard with SQL & PowerBI.</p>
+                </div>
+                <button onclick="triggerJoinGate()" class="mt-auto w-full py-4 bg-white text-black font-bold rounded-2xl hover:bg-yellow-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                    View Roadmap <i class="fas fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- COMMUNITY GATE MODAL -->
+    <div id="communityModal" class="fixed inset-0 z-[100] hidden items-center justify-center px-6">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-xl" onclick="toggleModal()"></div>
+        <div class="glass-card relative z-10 w-full max-w-md p-10 rounded-[3rem] text-center border-blue-500/30">
+            <div class="w-20 h-20 bg-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6 rotate-12">
+                <i class="fas fa-users text-3xl text-white"></i>
+            </div>
+            <h2 class="text-3xl font-black mb-4">Wait! You're almost in.</h2>
+            <p class="text-gray-400 mb-8">To view the full roadmap and track your progress, you need to join the Aexir community first. It's free and takes 10 seconds.</p>
+            
+            <button class="w-full py-4 bg-blue-600 text-white font-bold rounded-2xl mb-4 hover:bg-blue-500 transition-all shadow-xl shadow-blue-900/40">
+                Join ALC Community Now
+            </button>
+            <p class="text-xs text-gray-500">Already a member? <a href="auth.html" class="text-blue-400 underline">Sign in</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Filter logic
+        function filterSkills(difficulty) {
+            const cards = document.querySelectorAll('.skill-card');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            // Update buttons
+            btns.forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-gray-400');
+                if(btn.innerText.toLowerCase().includes(difficulty)) {
+                    btn.classList.add('active');
+                    btn.classList.remove('text-gray-400');
+                }
+            });
+
+            if(difficulty === 'all') {
+                btns[0].classList.add('active');
+                btns[0].classList.remove('text-gray-400');
+            }
+
+            // Filter cards
+            cards.forEach(card => {
+                card.style.display = 'none';
+                if(difficulty === 'all' || card.getAttribute('data-difficulty') === difficulty) {
+                    card.style.display = 'flex';
+                    card.classList.add('fade-in');
+                }
+            });
+        }
+
+        // Community Gate Modal Logic
+        function triggerJoinGate() {
+            toggleModal();
+        }
+
+        function toggleModal() {
+            const modal = document.getElementById('communityModal');
+            if(modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
